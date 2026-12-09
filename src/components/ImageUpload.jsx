@@ -22,7 +22,6 @@ export default function ImageUpload({
       return;
     }
 
-    // 2 MB limit
     if (file.size > 2 * 1024 * 1024) {
       setErrorMsg(`Image size is ${(file.size / (1024 * 1024)).toFixed(1)}MB. Max allowed is 2MB.`);
       return;

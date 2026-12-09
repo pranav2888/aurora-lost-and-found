@@ -174,7 +174,6 @@ function Profile() {
           <form className="form-box profile-form-box" onSubmit={saveProfile}>
             <h2>Edit Profile Details</h2>
 
-            {/* Cartoon Avatar Selector */}
             <div className="cartoon-avatar-picker">
               <label className="image-upload-label">Select Cartoon Avatar</label>
               <div className="cartoon-avatars-row">

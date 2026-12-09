@@ -130,7 +130,7 @@ function Signup() {
         </div>
 
         <form className="form-box" onSubmit={handleSubmit} noValidate>
-          {/* Cartoon Avatar Picker */}
+
           <div className="cartoon-avatar-picker">
             <label className="image-upload-label">Choose a Cartoon Avatar</label>
             <div className="cartoon-avatars-row">

@@ -13,7 +13,6 @@ function Navbar() {
   const toast = useToast();
   const navigate = useNavigate();
 
-  // Read saved items and claims counts directly from Redux Toolkit!
   const savedItems = useSelector((state) => state.items.savedItemIds);
   const claims = useSelector((state) => state.claims.claims);
   const userClaimsCount = user ? claims.filter((c) => c.email === user.email).length : 0;
@@ -113,7 +112,7 @@ function Navbar() {
         </nav>
 
         <div className="navbar-actions">
-          {/* Theme Toggle Button (Context API feature demonstration) */}
+
           <button
             type="button"
             className="theme-toggle-btn"

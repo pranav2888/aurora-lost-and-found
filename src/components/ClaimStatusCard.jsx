@@ -12,7 +12,6 @@ function statusClass(status) {
 function ClaimStatusCard({ claim }) {
   const [showSlip, setShowSlip] = useState(false);
 
-  // Prevent background scrolling and handle ESC key when slip is open
   useEffect(() => {
     if (showSlip) {
       const originalOverflow = document.body.style.overflow;

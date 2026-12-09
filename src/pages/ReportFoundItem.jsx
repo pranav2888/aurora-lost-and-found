@@ -20,13 +20,13 @@ const initialForm = {
 };
 
 const categoryFallbacks = {
-  Electronics: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+  Electronics: "https://images.unsplash.com/photo-1770292170233-5d9e235ec739?auto=format&fit=crop&w=600&q=80",
   Bags: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80",
-  Stationery: "https://images.unsplash.com/photo-1648201637025-1c77b9be3013?auto=format&fit=crop&w=600&q=80",
+  Stationery: "https://images.unsplash.com/photo-1757256137041-0aab889db199?auto=format&fit=crop&w=600&q=80",
   "ID Cards": "https://images.unsplash.com/photo-1671376354112-6de3d08b97af?auto=format&fit=crop&w=600&q=80",
   Books: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=600&q=80",
-  Accessories: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=600&q=80",
-  "Personal Items": "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80",
+  Accessories: "https://images.unsplash.com/photo-1582150264904-e0bea5ef0ad1?auto=format&fit=crop&w=600&q=80",
+  "Personal Items": "https://images.unsplash.com/photo-1612023395494-1c4050b68647?auto=format&fit=crop&w=600&q=80",
   Other: "https://images.unsplash.com/photo-1636015856875-00ce4b89433d?auto=format&fit=crop&w=600&q=80"
 };
 
@@ -108,7 +108,6 @@ function ReportFoundItem() {
   function handleSubmit(e) {
     e.preventDefault();
 
-    // Validate all fields
     const newErrors = {
       itemName: validateField("itemName", formData.itemName),
       location: validateField("location", formData.location),
@@ -226,7 +225,7 @@ function ReportFoundItem() {
 
       <div className="form-and-preview-layout">
         <form className="form-box-extended" onSubmit={handleSubmit} noValidate>
-          {/* Photo Upload Section */}
+
           <ImageUpload
             label="Item Photograph (Recommended)"
             hint="Upload a clear photo. If omitted, a category image is assigned automatically."
@@ -392,7 +391,6 @@ function ReportFoundItem() {
           </div>
         </form>
 
-        {/* Live Card Preview Section */}
         <div className="live-preview-panel">
           <div className="preview-sticky-wrap">
             <div className="preview-label">

@@ -36,7 +36,6 @@
   margin-right: auto;
 }
 
-/* Two-column layout for Report Item: Form on Left, Real-Time Preview on Right */
 .form-and-preview-layout {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -86,7 +85,6 @@
   text-transform: uppercase;
 }
 
-/* Claim item banner */
 .claim-item-preview-banner {
   display: flex;
   align-items: center;
@@ -120,7 +118,6 @@
   color: var(--text-muted, #6B7280);
 }
 
-/* Auth Cards */
 .auth-page {
   min-height: 75vh;
   display: flex;
@@ -193,7 +190,6 @@
   color: var(--text-muted, #6B7280);
 }
 
-/* Clean Single Card Profile */
 .profile-page-clean {
   max-width: 720px;
   margin: 0 auto;
@@ -281,7 +277,6 @@
   margin-top: 0 !important;
 }
 
-/* Cartoon Avatar Selector */
 .cartoon-avatar-picker {
   margin-bottom: 22px;
   text-align: left;

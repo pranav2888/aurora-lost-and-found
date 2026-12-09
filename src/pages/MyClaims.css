@@ -118,7 +118,6 @@
   color: var(--text-muted, #6B7280);
 }
 
-/* Claim Cards */
 .claim-card {
   text-align: left;
 }
@@ -152,7 +151,6 @@
   background: var(--mint, #D4F4F0);
 }
 
-/* Modal Slip - Portal to body, zero flicker */
 .claim-modal-overlay {
   position: fixed;
   inset: 0;

@@ -18,7 +18,6 @@ export default function Breadcrumbs({ customTitle }) {
   const location = useLocation();
   const pathnames = location.pathname.split("/").filter((x) => x);
 
-  // Don't render breadcrumbs on homepage
   if (pathnames.length === 0) return null;
 
   return (

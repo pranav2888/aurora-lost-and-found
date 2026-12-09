@@ -26,7 +26,7 @@ function ProtectedRoute({ children }) {
   const location = useLocation();
 
   if (!user) {
-    // Preserve current location to redirect back after successful login
+
     return <Navigate to="/login" state={{ from: location.pathname }} replace />;
   }
   return children;
