@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import itemsData from "../data/itemsData";
+import { fetchCampusItems } from "../services/campusApi";
 
 function readStorage(key, fallback) {
   try {
@@ -29,18 +30,31 @@ function readItemsStorage() {
   }
 }
 
-export const fetchItemsSimulated = createAsyncThunk(
-  "items/fetchItemsSimulated",
+export const fetchItemsFromApi = createAsyncThunk(
+  "items/fetchItemsFromApi",
   async (_, { rejectWithValue }) => {
     try {
+      const apiItems = await fetchCampusItems();
+      const localItems = readItemsStorage();
+      const localById = new Map(localItems.map((item) => [item.id, item]));
 
-      await new Promise((resolve) => setTimeout(resolve, 250));
-      return readItemsStorage();
+      const mergedApiItems = apiItems.map((apiItem) => {
+        const localMatch = localById.get(apiItem.id);
+        return localMatch ? { ...apiItem, ...localMatch, image: apiItem.image } : apiItem;
+      });
+
+      const customLocalItems = localItems.filter(
+        (localItem) => !apiItems.some((apiItem) => apiItem.id === localItem.id)
+      );
+
+      return [...customLocalItems, ...mergedApiItems];
     } catch (err) {
-      return rejectWithValue("Failed to fetch campus items.");
+      return rejectWithValue(err.message || "Failed to fetch campus items.");
     }
   }
 );
+
+export const fetchItemsSimulated = fetchItemsFromApi;
 
 const initialItems = readItemsStorage();
 const initialSaved = readStorage("auroraSavedItems", []);
@@ -52,6 +66,7 @@ const itemSlice = createSlice({
     savedItemIds: initialSaved,
     loading: false,
     error: null,
+    lastSyncedAt: null,
     searchQuery: "",
     selectedCategory: "All",
     selectedStatus: "All",
@@ -130,15 +145,19 @@ const itemSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchItemsSimulated.pending, (state) => {
+      .addCase(fetchItemsFromApi.pending, (state) => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(fetchItemsSimulated.fulfilled, (state, action) => {
+      .addCase(fetchItemsFromApi.fulfilled, (state, action) => {
         state.loading = false;
         state.items = action.payload;
+        state.lastSyncedAt = new Date().toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit"
+        });
       })
-      .addCase(fetchItemsSimulated.rejected, (state, action) => {
+      .addCase(fetchItemsFromApi.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || "Failed to load items.";
       });

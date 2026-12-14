@@ -1,13 +1,26 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchItemsFromApi } from "../redux/itemSlice";
 import ItemCard from "../components/ItemCard";
 import "./Browse.css";
 
 function Browse() {
   const [searchParams, setSearchParams] = useSearchParams();
+  const dispatch = useDispatch();
+  const searchInputRef = useRef(null);
+
   const items = useSelector((state) => state.items.items);
   const savedItemIds = useSelector((state) => state.items.savedItemIds);
+  const loading = useSelector((state) => state.items.loading);
+  const error = useSelector((state) => state.items.error);
+  const lastSyncedAt = useSelector((state) => state.items.lastSyncedAt);
+
+  useEffect(() => {
+    if (!lastSyncedAt) {
+      dispatch(fetchItemsFromApi());
+    }
+  }, [dispatch, lastSyncedAt]);
 
   const searchText = searchParams.get("search") || "";
   const selectedCategory = searchParams.get("category") || "All";
@@ -46,6 +59,9 @@ function Browse() {
 
   function clearAllFilters() {
     setSearchParams(new URLSearchParams());
+    if (searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
   }
 
   const filteredItems = useMemo(() => {
@@ -100,21 +116,32 @@ function Browse() {
           </p>
         </div>
 
-        <div className="browse-tab-toggle">
+        <div className="browse-header-actions">
           <button
             type="button"
-            className={`btn-tab ${!viewSavedOnly ? "active" : ""}`}
-            onClick={() => updateFilter("view", "")}
+            className="btn btn-outline sync-catalog-btn"
+            onClick={() => dispatch(fetchItemsFromApi())}
+            disabled={loading}
           >
-            All Items ({items.length})
+            {loading ? "Syncing..." : "↻ Sync Catalog"}
           </button>
-          <button
-            type="button"
-            className={`btn-tab ${viewSavedOnly ? "active" : ""}`}
-            onClick={() => updateFilter("view", "saved")}
-          >
-            Saved Items ({savedItemIds.length})
-          </button>
+
+          <div className="browse-tab-toggle">
+            <button
+              type="button"
+              className={`btn-tab ${!viewSavedOnly ? "active" : ""}`}
+              onClick={() => updateFilter("view", "")}
+            >
+              All Items ({items.length})
+            </button>
+            <button
+              type="button"
+              className={`btn-tab ${viewSavedOnly ? "active" : ""}`}
+              onClick={() => updateFilter("view", "saved")}
+            >
+              Saved Items ({savedItemIds.length})
+            </button>
+          </div>
         </div>
       </div>
 
@@ -122,6 +149,7 @@ function Browse() {
         <div className="search-input-wrap">
           <span className="search-icon">🔍</span>
           <input
+            ref={searchInputRef}
             type="text"
             placeholder="Search by name, location, or keywords..."
             value={searchText}
@@ -210,6 +238,7 @@ function Browse() {
       <div className="filter-result-bar">
         <span>
           Showing <strong>{filteredItems.length}</strong> {filteredItems.length === 1 ? "item" : "items"}
+          {lastSyncedAt && <span className="synced-time-tag"> • Synced at {lastSyncedAt}</span>}
         </span>
         {(searchText || selectedCategory !== "All" || selectedStatus !== "All" || selectedLocation !== "All") && (
           <span className="active-filters-tag">
@@ -218,7 +247,25 @@ function Browse() {
         )}
       </div>
 
-      {filteredItems.length === 0 ? (
+      {error && (
+        <div className="browse-error-banner" role="alert">
+          <span>⚠️ {error}</span>
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => dispatch(fetchItemsFromApi())}
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {loading && items.length === 0 ? (
+        <div className="browse-loading-state" role="status">
+          <div className="browse-loader-spinner" />
+          <p>Loading campus catalog...</p>
+        </div>
+      ) : filteredItems.length === 0 ? (
         <div className="empty-claims">
           <div className="empty-icon">🔎</div>
           <h3>No matching campus items found</h3>

@@ -21,8 +21,8 @@ This directory contains the central state management for the Aurora Campus Lost 
   - `toggleSaveItem`: Adds/removes an item from bookmarks.
   - `changeItemOwnerEmail`: Synchronizes reported item owner emails when the student updates their account email.
   - `setLoading`, `setError`, `resetFilters`.
-- **Asynchronous Thunk (`fetchItemsSimulated`)**:
-  - Implemented using `createAsyncThunk()` to demonstrate Redux Toolkit's async lifecycle (`pending`, `fulfilled`, `rejected`) and simulated API latency.
+- **Asynchronous Thunk (`fetchItemsFromApi`)**:
+  - Implemented using `createAsyncThunk()` calling `fetchCampusItems()` from `src/services/campusApi.js` to fetch `/data/campusItems.json` and manage `loading`, `error`, `lastSyncedAt`, and `items` state cleanly.
 
 ## 3. Claims Slice (`claimsSlice.js`)
 - **State Properties**:
