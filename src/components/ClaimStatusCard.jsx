@@ -30,7 +30,7 @@ function ClaimStatusCard({ claim }) {
   }, [showSlip]);
 
   return (
-    <div className="item-card claim-card">
+    <article className="item-card claim-card">
       <div className="item-card-body">
         <div className="claim-card-header">
           <span className="item-card-category">Claim #{claim.claimId}</span>
@@ -147,8 +147,8 @@ function ClaimStatusCard({ claim }) {
           </div>,
           document.body
         )}
-    </div>
+    </article>
   );
 }
 
-export default ClaimStatusCard;
+export default React.memo(ClaimStatusCard);

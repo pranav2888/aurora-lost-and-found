@@ -41,7 +41,7 @@ function ItemCard({ item }) {
   const isReturned = item.status === "Returned";
 
   return (
-    <div className={`item-card ${isReturned ? "item-returned" : ""}`}>
+    <article className={`item-card ${isReturned ? "item-returned" : ""}`}>
       <span className={`claim-tag ${isReturned ? "tag-returned" : ""}`}>
         {isReturned ? "RETURNED" : "FOUND"}
       </span>
@@ -107,8 +107,8 @@ function ItemCard({ item }) {
           )}
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
-export default ItemCard;
+export default React.memo(ItemCard);

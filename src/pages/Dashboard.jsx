@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { useUser } from "../context/UserContext";
+import CampusDeskStatus from "../components/CampusDeskStatus";
 
 function Dashboard() {
   const { user } = useUser();
@@ -50,6 +51,8 @@ function Dashboard() {
           <span>Saved Bookmarks</span>
         </div>
       </div>
+
+      <CampusDeskStatus />
 
       <div className="dashboard-columns-grid">
         <div className="dashboard-section-col">

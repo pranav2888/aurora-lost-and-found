@@ -1,0 +1,124 @@
+.desk-status-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e0e5e4);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.desk-status-left {
+  flex: 1.5;
+  min-width: 260px;
+}
+
+.desk-status-pill {
+  display: inline-block;
+  background: var(--mint, #e6f7f5);
+  color: var(--teal-dark, #0c7c7c);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.desk-status-left h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+  color: var(--text-dark, #1f2937);
+}
+
+.desk-status-left p {
+  font-size: 13px;
+  color: var(--text-muted, #6b7280);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.desk-status-right {
+  min-width: 220px;
+}
+
+.desk-api-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-card-secondary, #f4fbfb);
+  border: 1px solid var(--border-color, #cceae6);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text-dark, #1f2937);
+}
+
+.desk-api-success {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.desk-weather-temp {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.desk-weather-temp strong {
+  font-size: 22px;
+  color: var(--teal-dark, #0c7c7c);
+}
+
+.desk-weather-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text-muted, #6b7280);
+}
+
+.desk-refresh-link {
+  background: none;
+  border: none;
+  color: var(--teal, #0fa3a3);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+}
+
+.desk-refresh-link:hover {
+  text-decoration: underline;
+}
+
+.desk-api-error {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.desk-retry-btn {
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+}
+
+.desk-api-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-color, #cceae6);
+  border-top-color: var(--teal, #0fa3a3);
+  border-radius: 50%;
+  animation: auroraSpin 0.8s linear infinite;
+}
+
+@keyframes auroraSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
