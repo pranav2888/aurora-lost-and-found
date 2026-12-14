@@ -1,25 +1,27 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import MainLayout from "./components/MainLayout";
+import PageLoader from "./components/PageLoader";
 import Home from "./pages/Home";
-import Browse from "./pages/Browse";
-import ItemDetails from "./pages/ItemDetails";
-import ReportFoundItem from "./pages/ReportFoundItem";
-import ClaimItem from "./pages/ClaimItem";
-import MyClaims from "./pages/MyClaims";
-import MyReports from "./pages/MyReports";
-import Dashboard from "./pages/Dashboard";
-import Profile from "./pages/Profile";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import About from "./pages/About";
-import NotFound from "./pages/NotFound";
 
 import { UserProvider, useUser } from "./context/UserContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { ToastProvider } from "./context/ToastContext";
 import { FilterProvider } from "./context/FilterContext";
 import { AppDataProvider } from "./context/AppDataContext";
+
+const Browse = lazy(() => import("./pages/Browse"));
+const ItemDetails = lazy(() => import("./pages/ItemDetails"));
+const ReportFoundItem = lazy(() => import("./pages/ReportFoundItem"));
+const ClaimItem = lazy(() => import("./pages/ClaimItem"));
+const MyClaims = lazy(() => import("./pages/MyClaims"));
+const MyReports = lazy(() => import("./pages/MyReports"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Profile = lazy(() => import("./pages/Profile"));
+const Login = lazy(() => import("./pages/Login"));
+const Signup = lazy(() => import("./pages/Signup"));
+const About = lazy(() => import("./pages/About"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function ProtectedRoute({ children }) {
   const { user } = useUser();
@@ -35,8 +37,9 @@ function ProtectedRoute({ children }) {
 function AppRoutes() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<MainLayout />}>
+      <Suspense fallback={<PageLoader />}>
+        <Routes>
+          <Route element={<MainLayout />}>
           <Route path="/" element={<Home />} />
           <Route path="/browse" element={<Browse />} />
           <Route path="/item/:id" element={<ItemDetails />} />
@@ -110,6 +113,7 @@ function AppRoutes() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

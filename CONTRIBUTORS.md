@@ -1,20 +1,20 @@
 # Team Contribution Statement — Aurora Lost & Found
 
-**Course**: CSE (Artificial Intelligence & Machine Learning) — 3rd Semester  
-**Subject**: Front-End Engineering  
-**Component**: Evaluation Component 2 (25 Marks)  
+**Course**: CSE (Artificial Intelligence & Machine Learning) — 2nd Year  
+**Subject**: Front End Engineering-II (`25CSE0203`)  
+**Component**: Project Evaluation-III (40 Marks)  
 **Project**: Aurora — Campus Lost & Found Platform  
 
 ---
 
-## 👥 Team Overview & Work Distribution
+## Team Overview & Work Distribution
 
-| Member # | Name | Roll Number | Primary Responsibilities & Rubric Modules | Contribution % |
-| :---: | :--- | :---: | :--- | :---: |
-| **1 (Lead)** | **Pranav** | `23AI045` | **React-Navigation, Page Layout & Structure** (Rubric 1: 8 Pts) | **35%** |
-| **2** | **Team Member 2** *(Update Name)* | `23AI0xx` | **Redux Toolkit (RTK) State Architecture** (Rubric 3: 5 Pts) | **33%** |
-| **3** | **Team Member 3** *(Update Name)* | `23AI0yy` | **Context API & Form Handling** (Rubric 2 & 4: 12 Pts) | **32%** |
-| **Total** | | | **All 4 Rubric Evaluation Criteria** | **100%** |
+| Member # | Name | Primary Responsibilities | Contribution % |
+| :---: | :--- | :--- | :---: |
+| **1 (Lead)** | **Pranav Magon** | Navigation, Layout, Lazy Loading & Code Splitting, Semantic HTML, Testing & Deployment Config | **35%** |
+| **2** | **Kritika** | Redux Toolkit Store (`itemSlice`, `claimsSlice`), REST API Catalog Integration (`campusApi.js`), `Browse`, `Dashboard`, `MyReports` | **33%** |
+| **3** | **Rhythm Dhamija** | Context API (`UserContext`, `ThemeContext`, `ToastContext`), Controlled Forms, Cartoon Avatars, `ImageUpload`, `ClaimStatusCard`, Help Desk Advisory | **32%** |
+| **Total** | | **All Evaluation-III Rubric Criteria Covered** | **100%** |
 
 ---
 
