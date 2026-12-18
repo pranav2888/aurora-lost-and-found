@@ -21,3 +21,4 @@ Thumbs.db
 
 # Team packages for distribution
 team_packages/
+.vercel
